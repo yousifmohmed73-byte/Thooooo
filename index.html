@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>SHADOW Z | Gaming Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root{
+ --bg:#080a15;
+ --panel:#111629;
+ --panel2:#171e34;
+ --purple:#a855f7;
+ --cyan:#24e5e5;
+ --white:#f7f7ff;
+ --muted:#929bb5;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'Cairo',sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 15% 5%,#5421a52b,transparent 35%),
+ radial-gradient(ellipse at 90% 50%,#00d9d922,transparent 35%);
+}
+button,input,select{font-family:inherit}
+header{
+ padding:18px 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #ffffff12;
+ position:sticky;top:0;background:#090b18ed;backdrop-filter:blur(15px);
+ z-index:10;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.support{
+ text-decoration:none;color:white;background:#202a40;
+ border:1px solid #ffffff22;padding:9px 15px;border-radius:12px;
+ font-size:13px
+}
+.hero{text-align:center;padding:42px 15px 22px}
+.hero h1{font-size:38px;margin:0;font-weight:900}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:14px}
+.tag{
+ display:inline-block;border:1px solid #a855f755;
+ background:#a855f71b;color:#d8aaff;padding:6px 15px;
+ border-radius:30px;font-size:12px;margin-bottom:12px
+}
+.container{width:min(950px,92%);margin:auto;padding-bottom:55px}
+.steps{
+ display:flex;justify-content:center;gap:8px;
+ margin:15px auto 28px;flex-wrap:wrap
+}
+.step{
+ padding:7px 12px;border-radius:10px;background:#151b2d;
+ color:#75809e;font-size:11px
+}
+.step.active{background:#772acb;color:white}
+.screen{display:none;animation:show .3s ease}
+.screen.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.section-title{font-size:21px;font-weight:800;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.game,.product{
+ border:1px solid #ffffff14;background:linear-gradient(145deg,#171e34,#101426);
+ border-radius:18px;padding:19px 10px;text-align:center;
+ cursor:pointer;transition:.2s;min-width:0
+}
+.game:hover,.game.selected,.product.selected{
+ border-color:var(--cyan);transform:translateY(-3px);
+ box-shadow:0 5px 25px #24e5e51b
+}
+.game .emoji{font-size:35px}
+.game h3{font-size:13px;margin:8px 0 0}
+.game small{color:var(--muted);font-size:10px}
+.account{
+ background:linear-gradient(140deg,#32145a,#151c35);
+ border:1px solid #a855f766;border-radius:18px;
+ padding:22px;margin-top:15px;cursor:pointer;
+ display:flex;justify-content:space-between;align-items:center
+}
+.account strong{font-size:16px}
+.account small{display:block;color:#d2b1ff}
+.price{color:var(--cyan);font-weight:900;font-size:19px}
+.product{padding:15px 8px}
+.product h3{font-size:14px;margin:5px}
+.product p{color:var(--cyan);font-weight:800;margin:5px}
+.product small{color:var(--muted)}
+.panel{
+ background:var(--panel);border:1px solid #ffffff15;
+ padding:20px;border-radius:18px;margin:15px 0
+}
+label{display:block;font-size:13px;margin:13px 0 6px;color:#cbd2e8}
+input,select{
+ width:100%;padding:14px;border-radius:12px;
+ background:#090e1d;border:1px solid #ffffff20;
+ color:white;outline:none;font-size:14px
+}
+input:focus,select:focus{border-color:var(--cyan)}
+.btn{
+ border:0;border-radius:13px;padding:14px 20px;
+ font-weight:800;font-size:14px;cursor:pointer
+}
+.primary{
+ color:#080a15;background:linear-gradient(100deg,var(--cyan),#9c7bff);
+ width:100%;margin-top:18px
+}
+.secondary{
+ background:#252d44;color:white;width:100%;margin-top:10px
+}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.summary-line{
+ display:flex;justify-content:space-between;
+ border-bottom:1px solid #ffffff13;padding:12px 0;font-size:13px
+}
+.summary-line span:last-child{font-weight:800}
+.total{font-size:21px;color:var(--cyan);font-weight:900}
+.notice{
+ background:#e5a72b13;color:#ffdb8c;padding:13px;
+ border-radius:12px;font-size:12px;margin:15px 0;
+ border:1px solid #e5a72b33
+}
+.success{
+ text-align:center;padding:25px;background:#101b29;
+ border:1px solid #24e5e544;border-radius:18px
+}
+footer{text-align:center;color:#727d99;font-size:11px;padding:25px}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:30px}
+ header{padding:13px 4%}
+ .logo{font-size:21px}
+ .account{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SHADOW <span>Z</span></div>
+ <a class="support" href="https://wa.me/201115203590" target="_blank">الدعم الفني ↗</a>
+</header>
+
+<div class="hero">
+ <div class="tag">✦ THE NEXT LEVEL OF GAMING ✦</div>
+ <h1>WELCOME TO <span>SHADOW Z</span></h1>
+ <p>وجهتك لشحن الألعاب والحصول على أفضل الحسابات</p>
+</div>
+
+<div class="container">
+ <div class="steps" id="steps">
+  <div class="step active">01 الألعاب</div>
+  <div class="step">02 الباقات</div>
+  <div class="step">03 البيانات</div>
+  <div class="step">04 المراجعة</div>
+  <div class="step">05 الدفع</div>
+ </div>
+
+ <!-- الصفحة الأولى -->
+ <section class="screen active" id="s1">
+  <div class="section-title">⚡ اختر الخدمة</div>
+  <div class="grid" id="games"></div>
+
+  <div class="account" onclick="chooseAccount()">
+   <div>
+    <strong>♛ حسابات نقاط التشغيل</strong>
+    <small>جميع السيرفرات متاحة</small>
+   </div>
+   <div class="price">50 ج.م</div>
+  </div>
+ </section>
+
+ <!-- الصفحة الثانية -->
+ <section class="screen" id="s2">
+  <div class="section-title" id="packageTitle">اختر الباقة</div>
+  <div class="grid" id="packages"></div>
+  <button class="btn secondary" onclick="go(1)">رجوع</button>
+ </section>
+
+ <!-- الصفحة الثالثة -->
+ <section class="screen" id="s3">
+  <div class="section-title">📝 بيانات الطلب</div>
+  <div class="panel">
+   <div id="idArea">
+    <label>Player ID / الأيدي</label>
+    <input id="playerId" placeholder="اكتب ID اللاعب هنا">
+   </div>
+   <div id="serverArea">
+    <label>السيرفر</label>
+    <select id="server">
+     <option value="عالمي">عالمي</option>
+     <option value="أمريكي">أمريكي</option>
+     <option value="أوروبي">أوروبي</option>
+     <option value="آسيوي">آسيوي</option>
+     <option value="شرق أوسطي">شرق أوسطي</option>
+    </select>
+   </div>
+   <label>رقم واتساب للتواصل معك</label>
+   <input id="customerPhone" type="tel" placeholder="01xxxxxxxxx">
+   <label>ملاحظات (اختياري)</label>
+   <input id="notes" placeholder="أي تفاصيل إضافية">
+  </div>
+  <button class="btn primary" onclick="saveDetails()">متابعة</button>
+  <button class="btn secondary" onclick="go(2)">رجوع</button>
+ </section>
+
+ <!-- الصفحة الرابعة -->
+ <section class="screen" id="s4">
+  <div class="section-title">📋 مراجعة طلبك</div>
+  <div class="panel" id="review"></div>
+  <div class="notice">راجع بيانات اللاعب والباقة جيداً قبل الانتقال للدفع.</div>
+  <button class="btn primary" onclick="go(5)">الانتقال إلى الدفع</button>
+  <button class="btn secondary" onclick="go(3)">تعديل البيانات</button>
+ </section>
+
+ <!-- الصفحة الخامسة -->
+ <section class="screen" id="s5">
+  <div class="section-title">💳 إتمام الدفع</div>
+  <div class="panel">
+   <div class="summary-line">
+    <span>الخدمة</span><span id="payName"></span>
+   </div>
+   <div class="summary-line">
+    <span>الباقة</span><span id="payPackage"></span>
+   </div>
+   <div class="summary-line">
+    <span>الإجمالي</span><span class="total" id="payPrice"></span>
+   </div>
+   <label>طريقة الدفع</label>
+   <select id="payment">
+    <option value="Daftar Cash">دفتر كاش (Daftar Cash)</option>
+   </select>
+   <div class="notice">
+    ⚠️ اضغط على زر الدفع أدناه ليتم تحويلك مباشرة لبوابة الدفع الآمنة.
+   </div>
+  </div>
+  <button class="btn primary" id="payBtn" onclick="createOrder()">ادفع الآن عبر Daftar Cash</button>
+  <button class="btn secondary" onclick="go(4)">رجوع</button>
+ </section>
+</div>
+
+<footer>
+ SHADOW Z © 2026 - ALL RIGHTS RESERVED
+ <p>Powered by SHADOW Z Gaming Store</p>
+</footer>
+
+<script>
+const catalog = {
+ "Free Fire":{
+  emoji:"🔥",unit:"جوهرة",
+  packs:[100,210,530,1080,2200,4400],
+  prices:[35,65,150,280,550,1050]
+ },
+ "PUBG Mobile":{
+  emoji:"🎯",unit:"شدة",
+  packs:[60,325,660,1800,3850,8100],
+  prices:[30,140,270,680,1350,2700]
+ },
+ "eFootball":{
+  emoji:"⚽",unit:"كوينز",
+  packs:[100,550,1040,2100],
+  prices:[35,150,280,550]
+ },
+ "Call of Duty":{
+  emoji:"💥",unit:"CP",
+  packs:[80,400,800,2400],
+  prices:[35,150,280,800]
+ },
+ "Roblox":{
+  emoji:"🧱",unit:"Robux",
+  packs:[80,400,800],
+  prices:[50,220,420]
+ },
+ "Mobile Legends":{
+  emoji:"💎",unit:"ماسة",
+  packs:[86,172,257],
+  prices:[45,85,125]
+ },
+ "Blood Strike":{
+  emoji:"🔫",unit:"Gold",
+  packs:[100,300],
+  prices:[45,120]
+ },
+ "Clash of Clans":{
+  emoji:"🏰",unit:"جواهر",
+  packs:[500,1200,2500,6500],
+  prices:[60,120,250,550]
+ },
+ "Clash Royale":{
+  emoji:"👑",unit:"جواهر",
+  packs:[500,1200,2500,6500],
+  prices:[60,120,250,550]
+ },
+ "Brawl Stars":{
+  emoji:"⭐",unit:"جواهر",
+  packs:[30,80,170,360],
+  prices:[40,90,180,350]
+ }
+};
+
+let order={
+ type:"game",name:"",pack:"",price:0,
+ id:"",server:"",phone:"",notes:""
+};
+
+const games=document.getElementById("games");
+Object.entries(catalog).forEach(([name,data])=>{
+ const el=document.createElement("div");
+ el.className="game";
+ el.innerHTML=`<div class="emoji">${data.emoji}</div>
+ <h3>${name}</h3><small>اختر الباقات</small>`;
+ el.onclick=()=>chooseGame(name);
+ games.appendChild(el);
+});
+
+function go(n){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ document.querySelectorAll(".step").forEach((x,i)=>{
+  x.classList.toggle("active",i===Math.min(n-1,4));
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function chooseGame(name){
+ order={...order,type:"game",name};
+ document.getElementById("packageTitle").innerText="باقات "+name;
+ const area=document.getElementById("packages");
+ area.innerHTML="";
+ const data=catalog[name];
+ data.packs.forEach((amount,i)=>{
+  const el=document.createElement("div");
+  el.className="product";
+  el.innerHTML=`<h3>${amount.toLocaleString("en-US")} ${data.unit}</h3>
+   <p>${data.prices[i]} جنيه</p><small>سعر تجريبي</small>`;
+  el.onclick=()=>{
+   order.pack=amount+" "+data.unit;
+   order.price=data.prices[i];
+   document.querySelectorAll(".product").forEach(x=>x.classList.remove("selected"));
+   el.classList.add("selected");
+   setTimeout(()=>{
+    document.getElementById("idArea").style.display="block";
+    document.getElementById("serverArea").style.display="block";
+    go(3);
+   },150);
+  };
+  area.appendChild(el);
+ });
+ go(2);
+}
+
+function chooseAccount(){
+ order={type:"account",name:"حساب نقاط التشغيل",
+ pack:"حساب واحد",price:50};
+ document.getElementById("packageTitle").innerText="حسابات نقاط التشغيل";
+ document.getElementById("packages").innerHTML="";
+ const servers=["أمريكي","بريطاني","إيطالي","سويسري","إماراتي","ياباني"];
+ servers.forEach(s=>{
+  const el=document.createElement("div");
+  el.className="product";
+  el.innerHTML=`<h3>🌐 ${s}</h3><p>50 جنيه</p><small>حساب نقاط تشغيل</small>`;
+  el.onclick=()=>{
+   order.server=s;
+   document.getElementById("idArea").style.display="none";
+   document.getElementById("serverArea").style.display="none";
+   go(3);
+  };
+  document.getElementById("packages").appendChild(el);
+ });
+ go(2);
+}
+
+function saveDetails(){
+ const phone=document.getElementById("customerPhone").value.trim();
+ if(!phone || phone.length<10){
+  alert("من فضلك اكتب رقم واتساب صحيح");
+  return;
+ }
+ if(order.type==="game"){
+  const id=document.getElementById("playerId").value.trim();
+  if(!id){
+   alert("من فضلك اكتب ID اللاعب");
+   return;
+  }
+  order.id=id;
+  order.server=document.getElementById("server").value;
+ }
+ order.phone=phone;
+ order.notes=document.getElementById("notes").value.trim();
+ renderReview();
+ go(4);
+}
+
+function renderReview(){
+ const rows=[
+ ["الخدمة",order.name],
+ ["الباقة",order.pack],
+ ["السيرفر",order.server||"غير مطلوب"],
+ ["ID اللاعب",order.id||"غير مطلوب"],
+ ["رقم التواصل",order.phone],
+ ["السعر",order.price+" جنيه"]
+ ];
+ document.getElementById("review").innerHTML=rows.map(r=>
+ `<div class="summary-line"><span>${r[0]}</span><span>${r[1]}</span></div>`
+ ).join("");
+ document.getElementById("payName").innerText=order.name;
+ document.getElementById("payPackage").innerText=order.pack;
+ document.getElementById("payPrice").innerText=order.price+" جنيه";
+}
+
+async function createOrder(){
+ const btn = document.getElementById('payBtn');
+ btn.innerText = 'جاري توجيهك لبوابة الدفع...';
+ btn.disabled = true;
+
+ try {
+     const response = await fetch('/api/create-payment', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+             amount: order.price,
+             customerName: order.phone, // أو اسم العميل لو حبيت تضيفه
+             customerEmail: "customer@shadowz.com",
+             customerPhone: order.phone
+         })
+     });
+     
+     const data = await response.json();
+     if (data.payment_url) {
+         window.location.href = data.payment_url;
+     } else {
+         alert('خطأ في إنشاء الدفع: ' + (data.error || 'يرجى المحاولة لاحقاً'));
+         btn.innerText = 'ادفع الآن عبر Daftar Cash';
+         btn.disabled = false;
+     }
+ } catch (err) {
+     alert('حدث خطأ في الاتصال بالسيرفر.');
+     btn.innerText = 'ادفع الآن عبر Daftar Cash';
+     btn.disabled = false;
+ }
+}
+</script>
+</body>
+</html>
